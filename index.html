@@ -1156,6 +1156,7 @@
   .admin-action.primary span{color:#0a4a28}
   .admin-action.primary .aa-arrow{color:#03240f}
   .admin-action.primary:hover{filter:brightness(1.06)}
+  .admin-action[disabled],#adminBar .btn[disabled]{opacity:.45;cursor:default}
   .admin-sections{display:grid;gap:9px}
   .admin-section-btn{font:inherit;text-align:left;cursor:pointer;width:100%;display:flex;
     align-items:center;gap:12px;color:#eaf4ff;background:rgba(255,255,255,.04);
@@ -1173,6 +1174,57 @@
     background:rgba(61,220,151,.13);border:1px solid rgba(61,220,151,.55);color:var(--green);
     font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px}
   .admin-steps b{color:#fff}
+
+  /* GitHub setup — the big box at the very top of the dashboard */
+  .gh-box{margin-top:26px;background:rgba(4,16,31,.78);border:2px solid rgba(255,194,77,.8);
+    border-radius:20px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  @media (max-width:520px){.gh-box{padding:22px 18px}}
+  .gh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+  .gh-head h3{margin:0;font-size:clamp(24px,3.4vw,32px);line-height:1.3;color:#fff}
+  .gh-head p{margin:8px 0 0;color:#cfe4fa;font-size:15.5px;line-height:1.65;max-width:46em}
+  .gh-state{flex:none;display:inline-flex;align-items:center;gap:9px;border-radius:999px;
+    padding:9px 16px;font-size:13.5px;font-weight:800;border:1px solid rgba(255,194,77,.7);
+    background:rgba(255,194,77,.1);color:#ffe1a1}
+  .gh-state.on{border-color:rgba(61,220,151,.65);background:rgba(61,220,151,.12);color:#a9f2cf}
+  .gh-state .dot{background:var(--gold);animation:none}
+  .gh-state.on .dot{background:var(--green);animation:pulse 2s infinite}
+  .gh-steps{display:flex;flex-wrap:wrap;gap:8px 10px;margin:20px 0 0;padding:0;list-style:none}
+  .gh-steps li{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);
+    border:1px solid var(--navy-line);border-radius:999px;padding:8px 15px 8px 9px;
+    font-size:13.5px;font-weight:700;color:#eaf4ff;line-height:1.4}
+  .gh-steps li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    font-style:normal;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;
+    background:var(--gold);color:#3a2400}
+  .gh-form{margin-top:22px;display:grid;gap:16px}
+  .gh-form label{display:block;font-weight:800;font-size:15px;color:#fff;margin-bottom:8px}
+  .gh-form label small{display:block;font-weight:600;font-size:13px;color:var(--hero-muted);margin-top:2px;line-height:1.55}
+  .gh-token-row{display:flex;gap:10px}
+  .gh-token-row input{flex:1 1 auto;min-width:0;font-family:"JetBrains Mono",monospace;font-size:17px;
+    color:#fff;background:rgba(255,255,255,.07);border:2px solid #2b4d75;border-radius:14px;
+    padding:16px 18px;min-height:64px}
+  .gh-token-row input:focus{outline:3px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
+  .gh-token-row input::placeholder{color:#8fb0d2}
+  .gh-show{flex:none;font:inherit;font-size:14px;font-weight:800;cursor:pointer;color:#cfe4fa;
+    background:rgba(255,255,255,.06);border:1px solid #2b4d75;border-radius:14px;
+    padding:0 18px;min-height:64px}
+  .gh-show:hover{border-color:var(--cyan);color:#fff}
+  .gh-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .gh-fields.three{grid-template-columns:1.2fr 1.2fr .6fr}
+  @media (max-width:760px){.gh-fields,.gh-fields.three{grid-template-columns:1fr}}
+  .gh-fields input{width:100%;font-family:"JetBrains Mono",monospace;font-size:15.5px;color:#fff;
+    background:rgba(255,255,255,.06);border:1px solid #2b4d75;border-radius:12px;
+    padding:13px 15px;min-height:54px}
+  .gh-fields input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+  .gh-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:4px}
+  .gh-actions .btn{flex:1 1 200px;padding:15px 20px;min-height:58px;font-size:16px}
+  .gh-actions .btn[disabled]{opacity:.45;cursor:default;filter:none}
+  .gh-msg{margin:0;border-radius:13px;padding:14px 17px;font-weight:700;font-size:14.5px;line-height:1.65;
+    background:rgba(255,194,77,.1);border:1px solid rgba(255,194,77,.6);color:#ffe1a1}
+  .gh-msg[hidden]{display:none!important}
+  .gh-msg.ok{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.6);color:#a9f2cf}
+  .gh-msg a{color:inherit;font-weight:800}
+  .gh-note{margin:0;color:var(--hero-muted);font-size:13.5px;line-height:1.65}
+  .gh-note b{color:#cfe4fa}
 
   /* Edit-mode toolbar + return-to-dashboard pill (logged-in owner only) */
   #adminBar{position:fixed;left:0;right:0;bottom:0;z-index:290;background:rgba(5,20,38,.97);
@@ -4344,6 +4396,7 @@
         <span class="mark" aria-hidden="true">MT</span>
         <span><b>অ্যাডমিন ড্যাশবোর্ড</b><span>Md. Mahfuz Hossen Titas — Website Control</span></span>
       </div>
+      <button class="btn primary" type="button" id="adminTopGh" hidden>GitHub সেটআপ ↓</button>
       <button class="btn ghost" type="button" id="adminTopPublic">পাবলিক ওয়েবসাইট দেখুন</button>
       <button class="btn admin-btn-danger" type="button" id="adminLogout" hidden>লগআউট</button>
     </div>
@@ -4397,11 +4450,71 @@
       <span class="admin-session"><span class="dot" aria-hidden="true"></span>লগইন করা আছে</span>
     </div>
 
+    <!-- GitHub setup: first thing on the dashboard, impossible to miss -->
+    <section class="gh-box" id="ghBox" aria-labelledby="ghTitle">
+      <div class="gh-head">
+        <div>
+          <p class="admin-kicker">// GITHUB SETUP — এখানেই টোকেন বসাবেন, স্যার</p>
+          <h3 id="ghTitle">GitHub টোকেন বসান, অটো-পুশ চালু করুন</h3>
+          <p>নিচের বড় ঘরে আপনার GitHub টোকেনটা পেস্ট করে <b>“টোকেন সেভ করুন”</b> বাটনে ক্লিক করুন।
+             কানেক্ট হয়ে গেলে ওয়েবসাইট এডিট করে সেভ করলেই পরিবর্তন নিজে থেকে GitHub-এ পুশ হয়ে লাইভ হবে।</p>
+        </div>
+        <span class="gh-state" id="ghState"><span class="dot" aria-hidden="true"></span><span id="ghStateText">এখনো কানেক্ট হয়নি</span></span>
+      </div>
+
+      <ol class="gh-steps">
+        <li><i>১</i>টোকেন পেস্ট করুন</li>
+        <li><i>২</i>“টোকেন সেভ করুন” ক্লিক করুন</li>
+        <li><i>৩</i>এডিট করে সেভ — অটো-পুশ হয়ে যাবে</li>
+      </ol>
+
+      <form class="gh-form" id="ghForm" autocomplete="off">
+        <div>
+          <label for="ghToken">GitHub টোকেন
+            <small>github.com → Settings → Developer settings → Personal access tokens থেকে বানানো টোকেনটা এখানে পেস্ট করুন। টোকেনটা কারও সাথে শেয়ার করবেন না।</small>
+          </label>
+          <div class="gh-token-row">
+            <input id="ghToken" type="password" autocomplete="off" spellcheck="false"
+                   placeholder="এখানে GitHub টোকেন পেস্ট করুন (ghp_… / github_pat_…)">
+            <button class="gh-show" type="button" id="ghShowToken" aria-pressed="false">দেখুন</button>
+          </div>
+        </div>
+
+        <div class="gh-fields three">
+          <div>
+            <label for="ghOwner">GitHub ইউজারনেম</label>
+            <input id="ghOwner" type="text" value="mahfuztitas01" autocomplete="off" spellcheck="false">
+          </div>
+          <div>
+            <label for="ghRepo">ওয়েবসাইটের রিপোজিটরির নাম
+              <small>ভুল হলে ঠিক নামটা লিখে দিন</small>
+            </label>
+            <input id="ghRepo" type="text" value="mahfuztitas" autocomplete="off" spellcheck="false">
+          </div>
+          <div>
+            <label for="ghBranch">ব্রাঞ্চ</label>
+            <input id="ghBranch" type="text" value="main" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="gh-actions">
+          <button class="btn primary" type="submit" id="ghSaveBtn">✓ টোকেন সেভ করুন</button>
+          <button class="btn blue" type="button" id="ghPushBtn" disabled>⬆ এখনই GitHub-এ পুশ করুন</button>
+          <button class="btn ghost" type="button" id="ghUndoBtn" disabled>↩ Undo — টোকেন মুছে ফেলুন</button>
+        </div>
+
+        <p class="gh-msg" id="ghMsg" role="status" hidden></p>
+        <p class="gh-note"><b>নিরাপত্তা:</b> টোকেনটা শুধু এই লগইন সেশনের জন্য এই ব্রাউজারের মেমোরিতে থাকবে —
+          ওয়েবসাইটের ফাইলে বা GitHub-এ টোকেন সেভ হয় না। পেজ রিফ্রেশ বা লগআউট করলে আবার টোকেন বসাতে হবে।
+          Fine-grained টোকেন হলে এই রিপোজিটরিতে <b>Contents: Read and write</b> পারমিশন থাকতে হবে।</p>
+      </form>
+    </section>
+
     <ul class="admin-status">
       <li><span class="as-tag">PUBLIC WEBSITE</span><b>পাবলিক ভিউ চালু</b><span>ভিজিটররা শুধু ওয়েবসাইট দেখবেন, এডিট করতে পারবেন না</span></li>
       <li><span class="as-tag">ADMIN ACCESS</span><b>ড্যাশবোর্ডে লগইন করা</b><span>এই সেশন শুধু আপনার এই ব্রাউজারেই থাকবে</span></li>
       <li><span class="as-tag">CHANGES</span><b id="adminChangeCount">০টি পরিবর্তন</b><span>এই লগইন সেশনে করা পরিবর্তনের সংখ্যা</span></li>
-      <li><span class="as-tag">PUBLISH</span><b id="adminPublishState">কোনো পরিবর্তন নেই</b><span id="adminPublishNote">এডিটের পর আপডেট ফাইল ডাউনলোড করে প্রকাশ করতে হবে</span></li>
+      <li><span class="as-tag">PUBLISH</span><b id="adminPublishState">কোনো পরিবর্তন নেই</b><span id="adminPublishNote">উপরে GitHub টোকেন সেভ করলে এডিট সেভ করলেই অটো-পুশ হবে</span></li>
     </ul>
     <p class="admin-msg" id="adminDashMsg" role="status" hidden></p>
 
@@ -4422,8 +4535,12 @@
             <span><b>পাবলিক ভিউ প্রিভিউ দেখুন</b><span>ভিজিটররা ঠিক যেভাবে দেখবেন, সেভাবে দেখুন</span></span>
             <span class="aa-arrow" aria-hidden="true">→</span>
           </button>
+          <button class="admin-action" type="button" id="adminUndoBtn" disabled>
+            <span><b>↩ Undo — শেষ পরিবর্তন ফিরিয়ে নিন</b><span>ভুল এডিট হলে আগের লেখা/ছবি ফিরে আসবে</span></span>
+            <span class="aa-arrow" aria-hidden="true">↩</span>
+          </button>
           <button class="admin-action" type="button" id="adminDownloadBtn">
-            <span><b>আপডেট করা ওয়েবসাইট ডাউনলোড</b><span>প্রকাশের জন্য আপডেট ফাইলটা নামিয়ে নিন</span></span>
+            <span><b>আপডেট করা ওয়েবসাইট ডাউনলোড</b><span>GitHub ছাড়া প্রকাশের জন্য আপডেট ফাইলটা নামিয়ে নিন</span></span>
             <span class="aa-arrow" aria-hidden="true">↓</span>
           </button>
         </div>
@@ -4442,7 +4559,7 @@
         <ol class="admin-steps">
           <li><b>এডিট করুন</b> — ড্যাশবোর্ড থেকে এডিট মোডে গিয়ে লেখা, দাম বা ছবি বদলান।</li>
           <li><b>প্রিভিউ দেখুন</b> — পাবলিক ভিউতে ভিজিটররা কেমন দেখবেন, যাচাই করুন।</li>
-          <li><b>প্রকাশ করুন</b> — আপডেট করা ওয়েবসাইট ডাউনলোড করে হোস্টিংয়ে আপলোড করুন বা ফাইলটি পিংকিকে দিন। তখনই পরিবর্তন সবার জন্য লাইভ হবে।</li>
+          <li><b>প্রকাশ করুন</b> — উপরে GitHub টোকেন সেভ করা থাকলে এডিট সেভ করলেই অটো-পুশ হয়ে লাইভ হবে। টোকেন না থাকলে আপডেট ফাইল ডাউনলোড করে পিংকিকে দিন।</li>
         </ol>
       </div>
     </div>
@@ -4454,9 +4571,11 @@
   <div class="admin-bar-in">
     <div class="ab-text"><b>এডিট মোড চালু আছে, স্যার।</b>
       যেকোনো লেখা বা দামে ক্লিক করে সরাসরি বদলান; ছবিতে ক্লিক করলে নতুন ছবি বসবে।
-      শেষ হলে ড্যাশবোর্ডে ফিরে আপডেট ফাইল ডাউনলোড করে প্রকাশ করুন।
+      <span id="adminBarHint">শেষ হলে “সেভ করে GitHub-এ পুশ করুন” চাপুন — GitHub কানেক্ট থাকলে ড্যাশবোর্ডে ফিরলেও অটো-পুশ হবে।</span>
       <span class="ab-count" id="adminBarCount"></span></div>
-    <button class="btn primary" type="button" id="adminBarDash">ড্যাশবোর্ডে ফিরুন</button>
+    <button class="btn primary" type="button" id="adminBarPush">✓ সেভ করে GitHub-এ পুশ করুন</button>
+    <button class="btn ghost" type="button" id="adminBarUndo" disabled>↩ Undo</button>
+    <button class="btn ghost" type="button" id="adminBarDash">ড্যাশবোর্ডে ফিরুন</button>
     <button class="btn ghost" type="button" id="adminBarPhoto">ছবি বদলান</button>
     <button class="btn ghost" type="button" id="adminBarDownload">আপডেট ডাউনলোড</button>
     <button class="btn ghost" type="button" id="adminBarPreview">পাবলিক প্রিভিউ</button>
@@ -4471,10 +4590,13 @@
   "use strict";
   /* Separate admin dashboard behind a password. The password is stored
      only as a hash. This is a client-side lock screen for the static
-     site: visitors get the public view only, and publishing an edit
-     still means downloading the updated file and uploading it to the
-     hosting (or handing it to Pinki). The login session lives only in
-     memory — refreshing the page asks for the password again. */
+     site: visitors get the public view only. The owner can paste a
+     GitHub token into the big box at the top of the dashboard; the
+     token lives only in this session's memory (never in the exported
+     or pushed file), and saving an edit then pushes index.html to the
+     owner's GitHub repository through the GitHub API. Without a token,
+     publishing still means downloading the updated file. Refreshing
+     the page asks for the password (and token) again. */
   var PASS_HASH = 7684138171373129;
   function hash(str){
     var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -4498,7 +4620,13 @@
   var fileInput = document.getElementById("adminFile");
   var loggedIn = false, editing = false, dirty = false, downloaded = false;
   var photoChanged = false, logoutArmed = false, leaving = false;
+  var published = false, publishedAt = "";
   var edited = new Set();
+  /* Undo history: one entry per finished text/photo change */
+  var undoStack = [], pendingEdit = null;
+  /* GitHub connection — token in memory only, cleared on Undo/logout */
+  var gh = { token:"", owner:"", repo:"", branch:"main", connected:false,
+             user:"", busy:false };
   var BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
   function bnNum(n){ return String(n).replace(/[0-9]/g, function(d){ return BN_DIGITS[+d]; }); }
   function changeTotal(){ return edited.size + (photoChanged ? 1 : 0); }
@@ -4519,19 +4647,32 @@
       total ? ("· " + bnNum(total) + "টি জায়গায় পরিবর্তন হয়েছে") : "";
     var state = document.getElementById("adminPublishState");
     var note = document.getElementById("adminPublishNote");
-    if(downloaded && !dirty){
+    if(published && !dirty){
+      state.textContent = "GitHub-এ পুশ হয়েছে ✓";
+      note.textContent = publishedAt ? ("সর্বশেষ পুশ: " + publishedAt + " — সাইট লাইভ হয়ে যাচ্ছে")
+                                     : "পরিবর্তন GitHub-এ চলে গেছে, সাইট লাইভ হয়ে যাচ্ছে";
+    } else if(downloaded && !dirty){
       state.textContent = "আপডেট ফাইল ডাউনলোড হয়েছে";
       note.textContent = "ফাইলটি হোস্টিংয়ে আপলোড করলেই বা পিংকিকে দিলেই লাইভ হবে";
+    } else if(dirty && gh.connected){
+      state.textContent = "সেভ করলেই অটো-পুশ হবে";
+      note.textContent = "“সেভ করে GitHub-এ পুশ করুন” চাপুন, বা ড্যাশবোর্ডে ফিরুন";
     } else if(dirty){
       state.textContent = "প্রকাশ বাকি আছে";
-      note.textContent = "আপডেট করা ওয়েবসাইট ডাউনলোড করে প্রকাশ করুন";
+      note.textContent = "উপরে GitHub টোকেন সেভ করুন, নাহলে আপডেট ফাইল ডাউনলোড করুন";
+    } else if(gh.connected){
+      state.textContent = "GitHub কানেক্টেড — অটো-পুশ চালু";
+      note.textContent = gh.owner + "/" + gh.repo + " (" + gh.branch + ") — এডিট সেভ করলেই পুশ হবে";
     } else {
       state.textContent = "কোনো পরিবর্তন নেই";
-      note.textContent = "এডিটের পর আপডেট ফাইল ডাউনলোড করে প্রকাশ করতে হবে";
+      note.textContent = "উপরে GitHub টোকেন সেভ করলে এডিট সেভ করলেই অটো-পুশ হবে";
     }
+    var canUndo = undoStack.length > 0;
+    document.getElementById("adminUndoBtn").disabled = !canUndo;
+    document.getElementById("adminBarUndo").disabled = !canUndo;
   }
   function markDirty(el){
-    dirty = true; downloaded = false; logoutArmed = false;
+    dirty = true; downloaded = false; published = false; logoutArmed = false;
     if(el) edited.add(el);
     document.getElementById("adminLogout").textContent = "লগআউট";
     document.getElementById("adminBarLogout").textContent = "লগআউট";
@@ -4547,6 +4688,7 @@
     loginView.hidden = loggedIn;
     dashView.hidden = !loggedIn;
     document.getElementById("adminLogout").hidden = !loggedIn;
+    document.getElementById("adminTopGh").hidden = !loggedIn;
     app.scrollTop = 0;
     updateStatus();
     if(loggedIn){
@@ -4597,7 +4739,7 @@
     if(dirty && !logoutArmed){
       logoutArmed = true;
       btn.textContent = "পরিবর্তন প্রকাশ না করেই লগআউট? আবার ক্লিক করুন";
-      showMsg("স্যার, আপনার পরিবর্তন এখনো প্রকাশ হয়নি। আগে আপডেট ফাইল ডাউনলোড করুন, নাহলে লগআউট করলে পরিবর্তন হারিয়ে যাবে।", false);
+      showMsg("স্যার, আপনার পরিবর্তন এখনো প্রকাশ হয়নি। আগে GitHub-এ পুশ করুন বা আপডেট ফাইল ডাউনলোড করুন, নাহলে লগআউট করলে পরিবর্তন হারিয়ে যাবে।", false);
       return;
     }
     /* Reload clears the in-memory session and any unpublished edits,
@@ -4646,7 +4788,7 @@
       el.setAttribute("contenteditable", "true");
       el.setAttribute("spellcheck", "false");
     });
-    document.querySelectorAll('img[src*="profile"],img.admin-photo').forEach(function(img){
+    document.querySelectorAll('img[src*="profile"],img.admin-photo,.profile img,.brand .mark img').forEach(function(img){
       img.classList.add("admin-photo");
       img.title = "ছবি বদলাতে ক্লিক করুন";
     });
@@ -4673,7 +4815,10 @@
     btn.addEventListener("click", function(){ startEditing(btn.getAttribute("data-edit-target")); });
   });
   document.getElementById("adminBarDash").addEventListener("click", function(){
+    commitPendingEdit();
+    var autoPush = dirty && gh.connected;
     setHash("#admin"); showAdmin();
+    if(autoPush) pushToGitHub();   /* edit + return to dashboard = save */
   });
   document.getElementById("adminPreviewBtn").addEventListener("click", function(){ showPublic(true); });
   document.getElementById("adminBarPreview").addEventListener("click", function(){ showPublic(true); });
@@ -4711,6 +4856,63 @@
     document.execCommand("insertText", false, text.replace(/\s+/g, " "));
   });
 
+  /* ---- Undo: remember each finished change, restore it on demand ---- */
+  function snapshotEl(el){
+    return { type:"text", el:el, text:el.textContent,
+             bn:el.hasAttribute("data-bn") ? el.dataset.bn : null,
+             en:el.dataset.en != null ? el.dataset.en : null };
+  }
+  function commitPendingEdit(){
+    if(!pendingEdit) return;
+    var before = pendingEdit; pendingEdit = null;
+    if(before.el.textContent !== before.text){
+      undoStack.push(before);
+      updateStatus();
+    }
+  }
+  document.addEventListener("focusin", function(e){
+    if(!editing || !e.target.classList || !e.target.classList.contains("admin-editable")) return;
+    commitPendingEdit();
+    pendingEdit = snapshotEl(e.target);
+  });
+  document.addEventListener("focusout", function(e){
+    if(pendingEdit && e.target === pendingEdit.el) commitPendingEdit();
+  });
+  function undoLast(){
+    commitPendingEdit();
+    var entry = undoStack.pop();
+    if(!entry){
+      if(!app.hidden) showMsg("স্যার, ফিরিয়ে আনার মতো কোনো পরিবর্তন নেই।", false);
+      return;
+    }
+    if(entry.type === "photo"){
+      entry.imgs.forEach(function(item){ item.img.src = item.src; });
+      photoChanged = undoStack.some(function(x){ return x.type === "photo"; });
+    } else {
+      entry.el.textContent = entry.text;
+      if(entry.bn != null) entry.el.dataset.bn = entry.bn;
+      if(entry.en != null) entry.el.dataset.en = entry.en;
+      else entry.el.removeAttribute("data-en");
+      if(!undoStack.some(function(x){ return x.el === entry.el; })) edited.delete(entry.el);
+    }
+    /* Back to the published state only when nothing is left to undo */
+    if(!undoStack.length && !edited.size && !photoChanged){
+      dirty = false; logoutArmed = false;
+    } else {
+      dirty = true; downloaded = false; published = false;
+    }
+    updateStatus();
+    if(!app.hidden){
+      showMsg("↩ Undo হয়েছে, স্যার — শেষ পরিবর্তনটা ফিরিয়ে আনা হয়েছে।" +
+              (dirty ? " বাকি পরিবর্তন সেভ করতে GitHub-এ পুশ করুন।" : ""), true);
+    } else {
+      document.getElementById("adminBarCount").textContent =
+        "· ↩ Undo হয়েছে — শেষ পরিবর্তন ফিরিয়ে আনা হয়েছে";
+    }
+  }
+  document.getElementById("adminUndoBtn").addEventListener("click", undoLast);
+  document.getElementById("adminBarUndo").addEventListener("click", undoLast);
+
   /* Photo replacement (dashboard button, edit toolbar, or photo click) */
   document.getElementById("adminPhotoBtn").addEventListener("click", function(){ fileInput.click(); });
   document.getElementById("adminBarPhoto").addEventListener("click", function(){ fileInput.click(); });
@@ -4719,19 +4921,25 @@
     if(!f) return;
     var reader = new FileReader();
     reader.onload = function(){
-      document.querySelectorAll('img[src*="profile"],img.admin-photo').forEach(function(img){
+      var imgs = [];
+      document.querySelectorAll('img[src*="profile"],img.admin-photo,.profile img,.brand .mark img').forEach(function(img){
+        imgs.push({ img:img, src:img.getAttribute("src") });
         img.src = reader.result;
       });
+      if(imgs.length) undoStack.push({ type:"photo", imgs:imgs });
       photoChanged = true;
       markDirty(null);
-      if(!app.hidden) showMsg("ছবি বদলানো হয়েছে, স্যার। পাবলিক প্রিভিউতে দেখে নিন, তারপর আপডেট ফাইল ডাউনলোড করে প্রকাশ করুন।", true);
+      if(!app.hidden) showMsg("ছবি বদলানো হয়েছে, স্যার। পাবলিক প্রিভিউতে দেখে নিন, তারপর GitHub-এ পুশ করুন বা আপডেট ফাইল ডাউনলোড করুন। ভুল হলে Undo চাপুন।", true);
     };
     reader.readAsDataURL(f);
     fileInput.value = "";
   });
 
-  /* Download the updated website as a single index.html (publish step) */
-  function downloadSite(){
+  /* Build the publishable single index.html — used for both the
+     GitHub push and the download. The GitHub token is NEVER in it:
+     the token box is reset to empty/disconnected in the clone. */
+  function buildSiteHtml(){
+    commitPendingEdit();
     var clone = document.documentElement.cloneNode(true);
     /* Keep the admin dashboard in the file so it can be edited again,
        reset to its logged-out, hidden state. */
@@ -4748,6 +4956,46 @@
     if(msg){ msg.hidden = true; msg.textContent = ""; msg.className = "admin-msg"; }
     var passInput = clone.querySelector("#adminPass");
     if(passInput){ passInput.value = ""; passInput.type = "password"; }
+    /* GitHub box back to its fresh, disconnected state — no token, ever */
+    var ghTok = clone.querySelector("#ghToken");
+    if(ghTok){
+      ghTok.value = ""; ghTok.removeAttribute("value"); ghTok.type = "password";
+      ghTok.setAttribute("placeholder", "এখানে GitHub টোকেন পেস্ট করুন (ghp_… / github_pat_…)");
+    }
+    /* Owner/repo/branch (public info) are kept as the new defaults so
+       the next login is already filled in; only the token is wiped. */
+    ["ghOwner","ghRepo","ghBranch"].forEach(function(id){
+      var live = document.getElementById(id);
+      var f = clone.querySelector("#" + id);
+      if(f && live) f.setAttribute("value", live.value.trim());
+    });
+    var ghSt = clone.querySelector("#ghState");
+    if(ghSt) ghSt.className = "gh-state";
+    var ghStT = clone.querySelector("#ghStateText");
+    if(ghStT) ghStT.textContent = "এখনো কানেক্ট হয়নি";
+    var ghM = clone.querySelector("#ghMsg");
+    if(ghM){ ghM.hidden = true; ghM.textContent = ""; ghM.className = "gh-msg"; }
+    var ghSave = clone.querySelector("#ghSaveBtn");
+    if(ghSave){ ghSave.disabled = false; ghSave.textContent = "✓ টোকেন সেভ করুন"; }
+    var ghPush = clone.querySelector("#ghPushBtn");
+    if(ghPush){ ghPush.disabled = true; ghPush.textContent = "⬆ এখনই GitHub-এ পুশ করুন"; }
+    var ghUndo = clone.querySelector("#ghUndoBtn");
+    if(ghUndo) ghUndo.disabled = true;
+    var ghShow = clone.querySelector("#ghShowToken");
+    if(ghShow){ ghShow.textContent = "দেখুন"; ghShow.setAttribute("aria-pressed","false"); }
+    var topGh = clone.querySelector("#adminTopGh"); if(topGh) topGh.hidden = true;
+    var undoBtn = clone.querySelector("#adminUndoBtn"); if(undoBtn) undoBtn.disabled = true;
+    var barUndo = clone.querySelector("#adminBarUndo"); if(barUndo) barUndo.disabled = true;
+    var barPush = clone.querySelector("#adminBarPush");
+    if(barPush){ barPush.disabled = false; barPush.textContent = "✓ সেভ করে GitHub-এ পুশ করুন"; }
+    var pubState = clone.querySelector("#adminPublishState");
+    if(pubState) pubState.textContent = "কোনো পরিবর্তন নেই";
+    var pubNote = clone.querySelector("#adminPublishNote");
+    if(pubNote) pubNote.textContent = "উপরে GitHub টোকেন সেভ করলে এডিট সেভ করলেই অটো-পুশ হবে";
+    var chCount = clone.querySelector("#adminChangeCount");
+    if(chCount) chCount.textContent = "০টি পরিবর্তন";
+    var barCount = clone.querySelector("#adminBarCount");
+    if(barCount) barCount.textContent = "";
     clone.setAttribute("lang", "en");
     var body = clone.querySelector("body");
     body.classList.remove("bn","admin-open","admin-editing");
@@ -4791,8 +5039,12 @@
     clone.querySelectorAll("nav.links a.active").forEach(function(a){
       a.classList.remove("active"); a.removeAttribute("aria-current");
     });
-    var html = "<!doctype html>\n" + clone.outerHTML + "\n";
-    var blob = new Blob([html], {type:"text/html"});
+    return "<!doctype html>\n" + clone.outerHTML + "\n";
+  }
+
+  /* Download the updated website as a single index.html */
+  function downloadSite(){
+    var blob = new Blob([buildSiteHtml()], {type:"text/html"});
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url; a.download = "index.html";
@@ -4811,6 +5063,247 @@
   }
   document.getElementById("adminDownloadBtn").addEventListener("click", downloadSite);
   document.getElementById("adminBarDownload").addEventListener("click", downloadSite);
+
+  /* ---- GitHub setup box: Save token -> auto-push on save ---- */
+  var ghTokenInput = document.getElementById("ghToken");
+  var ghOwnerInput = document.getElementById("ghOwner");
+  var ghRepoInput = document.getElementById("ghRepo");
+  var ghBranchInput = document.getElementById("ghBranch");
+  var ghSaveBtn = document.getElementById("ghSaveBtn");
+  var ghPushBtn = document.getElementById("ghPushBtn");
+  var ghUndoBtn = document.getElementById("ghUndoBtn");
+
+  function ghMsg(text, ok, linkUrl, linkText){
+    var m = document.getElementById("ghMsg");
+    m.textContent = text || "";
+    if(linkUrl){
+      m.appendChild(document.createTextNode(" "));
+      var a = document.createElement("a");
+      a.href = linkUrl; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = linkText || "GitHub-এ দেখুন →";
+      m.appendChild(a);
+    }
+    m.className = "gh-msg" + (ok ? " ok" : "");
+    m.hidden = !text;
+  }
+  function refreshGhUi(){
+    var state = document.getElementById("ghState");
+    state.className = "gh-state" + (gh.connected ? " on" : "");
+    document.getElementById("ghStateText").textContent = gh.connected
+      ? ("কানেক্টেড ✓ @" + gh.user + " · " + gh.owner + "/" + gh.repo + " · অটো-পুশ চালু")
+      : "এখনো কানেক্ট হয়নি";
+    ghPushBtn.disabled = !gh.connected || gh.busy;
+    ghUndoBtn.disabled = !(gh.connected || gh.token || ghTokenInput.value.trim()) || gh.busy;
+    ghSaveBtn.disabled = gh.busy;
+    ghSaveBtn.textContent = gh.busy ? "কাজ হচ্ছে…"
+      : (gh.connected ? "✓ টোকেন সেভ করা আছে — আবার যাচাই করুন" : "✓ টোকেন সেভ করুন");
+    if(!gh.busy) ghPushBtn.textContent = "⬆ এখনই GitHub-এ পুশ করুন";
+    document.getElementById("adminBarPush").disabled = gh.busy;
+    document.getElementById("adminBarHint").textContent = gh.connected
+      ? "GitHub কানেক্টেড ✓ — “সেভ করে GitHub-এ পুশ করুন” চাপলেই, বা ড্যাশবোর্ডে ফিরলেই, অটো-পুশ হয়ে লাইভ হবে।"
+      : "শেষ হলে “সেভ করে GitHub-এ পুশ করুন” চাপুন — GitHub কানেক্ট না থাকলে ড্যাশবোর্ডের বড় GitHub বক্সে টোকেন বসাতে বলবে।";
+    updateStatus();
+  }
+  function ghApi(path, options){
+    options = options || {};
+    options.cache = "no-store";
+    options.headers = {
+      "Authorization": "Bearer " + gh.token,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+    if(options.body) options.headers["Content-Type"] = "application/json";
+    return fetch("https://api.github.com" + path, options).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        return { status: res.status, ok: res.ok, data: data };
+      });
+    });
+  }
+  function ghErrorText(status, what){
+    if(status === 401) return "টোকেনটা ঠিক হয়নি বা মেয়াদ শেষ, স্যার। GitHub থেকে নতুন টোকেন বানিয়ে আবার বসান।";
+    if(status === 403) return "GitHub পারমিশন দিচ্ছে না, স্যার। টোকেনে এই রিপোজিটরির Contents: Read and write পারমিশন আছে কিনা দেখুন।";
+    if(status === 404) return what + " পাওয়া যাচ্ছে না, স্যার। ইউজারনেম/রিপোজিটরির নাম ঠিক আছে কিনা, আর টোকেনটা ওই রিপোজিটরির জন্য অনুমোদিত কিনা দেখুন।";
+    if(status === 409 || status === 422) return "GitHub-এ ফাইলটা এর মধ্যে বদলে গেছে, স্যার। আরেকবার পুশ করে দেখুন।";
+    return "GitHub-এ সমস্যা হয়েছে (HTTP " + status + "), স্যার। ইন্টারনেট ঠিক আছে কিনা দেখে আবার চেষ্টা করুন।";
+  }
+  function validName(v){ return /^[A-Za-z0-9][A-Za-z0-9_.\-]*$/.test(v); }
+
+  function saveGitHub(e){
+    if(e) e.preventDefault();
+    if(!loggedIn || gh.busy) return;
+    var token = ghTokenInput.value.replace(/\s+/g, "") || gh.token;
+    var owner = ghOwnerInput.value.trim();
+    var repo = ghRepoInput.value.trim().replace(/\.git$/, "");
+    var branch = ghBranchInput.value.trim() || "main";
+    if(!token){
+      ghMsg("স্যার, আগে উপরের বড় ঘরে GitHub টোকেনটা পেস্ট করুন, তারপর “টোকেন সেভ করুন” চাপুন।", false);
+      ghTokenInput.focus();
+      return;
+    }
+    if(!validName(owner) || !validName(repo) || /\s/.test(branch)){
+      ghMsg("স্যার, GitHub ইউজারনেম আর রিপোজিটরির নামটা ঠিক করে লিখুন (স্পেস ছাড়া)।", false);
+      return;
+    }
+    gh.token = token; gh.owner = owner; gh.repo = repo; gh.branch = branch;
+    gh.connected = false; gh.busy = true;
+    ghMsg("টোকেন যাচাই হচ্ছে, স্যার… GitHub-এর সাথে কানেক্ট করছি।", true);
+    refreshGhUi();
+
+    ghApi("/user").then(function(me){
+      if(!me.ok) throw { status: me.status, what: "আপনার GitHub অ্যাকাউন্ট" };
+      gh.user = me.data.login || owner;
+      return ghApi("/repos/" + encodeURIComponent(owner) + "/" + encodeURIComponent(repo));
+    }).then(function(r){
+      if(!r.ok) throw { status: r.status, what: owner + "/" + repo + " রিপোজিটরি" };
+      if(r.data.permissions && r.data.permissions.push === false){
+        throw { status: 403, what: "রিপোজিটরি" };
+      }
+      return ghApi("/repos/" + encodeURIComponent(owner) + "/" + encodeURIComponent(repo) +
+                   "/branches/" + encodeURIComponent(branch)).then(function(b){
+        if(!b.ok && r.data.default_branch && r.data.default_branch !== branch){
+          gh.branch = r.data.default_branch;
+          ghBranchInput.value = gh.branch;
+        } else if(!b.ok){
+          throw { status: b.status, what: "“" + branch + "” ব্রাঞ্চ" };
+        }
+      });
+    }).then(function(){
+      gh.connected = true; gh.busy = false;
+      /* Token leaves the input box; it now lives only in memory */
+      ghTokenInput.value = "";
+      ghTokenInput.type = "password";
+      ghTokenInput.placeholder = "•••••••• টোকেন সেভ করা আছে ✓ (বদলাতে নতুন টোকেন পেস্ট করুন)";
+      document.getElementById("ghShowToken").textContent = "দেখুন";
+      ghMsg("হয়ে গেছে, স্যার ✓ GitHub কানেক্টেড (@" + gh.user + "), অটো-পুশ চালু। " +
+            "এবার ওয়েবসাইট এডিট করে সেভ করলেই " + gh.owner + "/" + gh.repo +
+            " (" + gh.branch + ") রিপোজিটরিতে পুশ হয়ে লাইভ হবে।", true);
+      refreshGhUi();
+    }).catch(function(err){
+      gh.connected = false; gh.busy = false;
+      if(err && err.status) ghMsg(ghErrorText(err.status, err.what || "রিপোজিটরি"), false);
+      else ghMsg("GitHub-এর সাথে কানেক্ট করা যাচ্ছে না, স্যার। ইন্টারনেট ঠিক আছে কিনা দেখে আবার “টোকেন সেভ করুন” চাপুন।", false);
+      refreshGhUi();
+    });
+  }
+  document.getElementById("ghForm").addEventListener("submit", saveGitHub);
+
+  /* Undo for the token box: forget the saved token, stop auto-push */
+  ghUndoBtn.addEventListener("click", function(){
+    gh.token = ""; gh.connected = false; gh.user = "";
+    ghTokenInput.value = "";
+    ghTokenInput.placeholder = "এখানে GitHub টোকেন পেস্ট করুন (ghp_… / github_pat_…)";
+    ghMsg("↩ Undo হয়েছে, স্যার — টোকেন মুছে ফেলা হয়েছে, অটো-পুশ বন্ধ। আবার চালু করতে টোকেন পেস্ট করে “টোকেন সেভ করুন” চাপুন।", false);
+    refreshGhUi();
+    ghTokenInput.focus();
+  });
+  ghTokenInput.addEventListener("input", refreshGhUi);
+  [ghOwnerInput, ghRepoInput, ghBranchInput].forEach(function(f){
+    f.addEventListener("input", function(){
+      if(gh.connected){
+        gh.connected = false;
+        ghMsg("স্যার, তথ্য বদলেছেন — নতুন তথ্য চালু করতে আবার “টোকেন সেভ করুন” চাপুন (টোকেন আবার বসাতে হবে না)।", false);
+        refreshGhUi();
+      }
+    });
+  });
+  document.getElementById("ghShowToken").addEventListener("click", function(){
+    var show = ghTokenInput.type === "password";
+    ghTokenInput.type = show ? "text" : "password";
+    this.textContent = show ? "লুকান" : "দেখুন";
+    this.setAttribute("aria-pressed", show ? "true" : "false");
+    ghTokenInput.focus();
+  });
+  document.getElementById("adminTopGh").addEventListener("click", function(){
+    commitPendingEdit();
+    setHash("#admin"); showAdmin();
+    setTimeout(function(){
+      document.getElementById("ghBox").scrollIntoView({ block:"start" });
+      if(!gh.connected) ghTokenInput.focus({ preventScroll:true });
+    }, 60);
+  });
+
+  function base64Utf8(str){
+    var bytes = new TextEncoder().encode(str), bin = "", CHUNK = 0x8000;
+    for(var i = 0; i < bytes.length; i += CHUNK){
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+    }
+    return btoa(bin);
+  }
+  function pushToGitHub(){
+    if(!loggedIn || gh.busy) return;
+    commitPendingEdit();
+    if(!gh.connected){
+      setHash("#admin"); showAdmin();
+      ghMsg("স্যার, অটো-পুশের জন্য আগে এই বড় বক্সে GitHub টোকেনটা পেস্ট করে “টোকেন সেভ করুন” চাপুন। তারপর এডিট সেভ করলেই পুশ হবে।", false);
+      setTimeout(function(){
+        document.getElementById("ghBox").scrollIntoView({ block:"start" });
+        ghTokenInput.focus({ preventScroll:true });
+      }, 60);
+      return;
+    }
+    gh.busy = true;
+    ghPushBtn.textContent = "পুশ হচ্ছে…";
+    document.getElementById("adminBarPush").textContent = "পুশ হচ্ছে…";
+    refreshGhUi();
+    ghPushBtn.textContent = "পুশ হচ্ছে…";
+    if(!app.hidden) ghMsg("GitHub-এ পুশ হচ্ছে, স্যার… একটু অপেক্ষা করুন।", true);
+    else document.getElementById("adminBarCount").textContent = "· GitHub-এ পুশ হচ্ছে…";
+
+    var path = "/repos/" + encodeURIComponent(gh.owner) + "/" +
+               encodeURIComponent(gh.repo) + "/contents/index.html";
+    var content = base64Utf8(buildSiteHtml());
+
+    function attempt(isRetry){
+      return ghApi(path + "?ref=" + encodeURIComponent(gh.branch)).then(function(cur){
+        if(!cur.ok && cur.status !== 404) throw { status: cur.status, what: "index.html ফাইল" };
+        var body = {
+          message: "Update website from admin dashboard",
+          content: content,
+          branch: gh.branch
+        };
+        if(cur.ok && cur.data.sha) body.sha = cur.data.sha;
+        return ghApi(path, { method:"PUT", body: JSON.stringify(body) });
+      }).then(function(res){
+        if(!res.ok && !isRetry && (res.status === 409 || res.status === 422)){
+          return attempt(true);
+        }
+        if(!res.ok) throw { status: res.status, what: "index.html ফাইল" };
+        return res.data;
+      });
+    }
+    attempt(false).then(function(data){
+      gh.busy = false;
+      dirty = false; downloaded = false; published = true; logoutArmed = false;
+      publishedAt = new Date().toLocaleTimeString([], { hour:"numeric", minute:"2-digit" });
+      document.getElementById("adminLogout").textContent = "লগআউট";
+      document.getElementById("adminBarLogout").textContent = "লগআউট";
+      document.getElementById("adminBarPush").textContent = "✓ সেভ করে GitHub-এ পুশ করুন";
+      var commitUrl = data && data.commit && data.commit.html_url;
+      ghMsg("পুশ হয়ে গেছে, স্যার ✓ পরিবর্তন " + gh.owner + "/" + gh.repo +
+            " রিপোজিটরিতে চলে গেছে — GitHub Pages-এ লাইভ হতে সাধারণত ১–২ মিনিট লাগে।",
+            true, commitUrl, "কমিটটা GitHub-এ দেখুন →");
+      if(app.hidden){
+        document.getElementById("adminBarCount").textContent =
+          "· GitHub-এ পুশ হয়েছে ✓ লাইভ হতে ১–২ মিনিট লাগবে";
+      }
+      refreshGhUi();
+    }).catch(function(err){
+      gh.busy = false;
+      document.getElementById("adminBarPush").textContent = "✓ সেভ করে GitHub-এ পুশ করুন";
+      var text = (err && err.status)
+        ? ghErrorText(err.status, err.what || "index.html ফাইল")
+        : "GitHub-এ পুশ করা যাচ্ছে না, স্যার। ইন্টারনেট ঠিক আছে কিনা দেখে আবার পুশ করুন — আপনার এডিট হারায়নি।";
+      ghMsg("পুশ হয়নি, স্যার। " + text, false);
+      if(app.hidden){
+        document.getElementById("adminBarCount").textContent =
+          "· পুশ হয়নি — ড্যাশবোর্ডের GitHub বক্সে কারণটা দেখুন";
+      }
+      refreshGhUi();
+    });
+  }
+  ghPushBtn.addEventListener("click", pushToGitHub);
+  document.getElementById("adminBarPush").addEventListener("click", pushToGitHub);
+  refreshGhUi();
 
   window.addEventListener("beforeunload", function(e){
     if(loggedIn && dirty && !leaving){ e.preventDefault(); e.returnValue = ""; }
