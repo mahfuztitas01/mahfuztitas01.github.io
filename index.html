@@ -135,7 +135,6 @@
   .hero .kicker{font-family:"JetBrains Mono",monospace;color:var(--green);font-weight:700;font-size:13px;letter-spacing:.1em;margin:19px 0 0}
   h1{font-size:clamp(38px,6vw,64px);line-height:1.08;margin:10px 0 0;letter-spacing:-.025em;font-weight:800}
   h1 .accent{color:var(--cyan)}
-  h1 .bn-name{display:block;font-size:.42em;font-weight:600;color:var(--hero-muted);letter-spacing:0;margin-top:12px}
   .role{font-size:clamp(19px,2.7vw,25px);font-weight:700;color:var(--gold);margin:16px 0 0;line-height:1.35}
   .lede{color:var(--hero-muted);font-size:17px;max-width:36em;margin:14px 0 0}
   .lede b{color:#eaf4ff}
@@ -741,7 +740,6 @@
   .hero-in{padding-top:26px;padding-bottom:18px;gap:34px;align-items:stretch}
   .hero .kicker{margin-top:13px}
   h1{font-size:clamp(36px,4.6vw,54px)}
-  h1 .bn-name{margin-top:7px}
   .role{margin-top:11px}
   .lede{margin-top:9px;font-size:16px}
   .certs{margin-top:14px}
@@ -1369,9 +1367,7 @@
       <div>
         <span class="status"><span class="dot" aria-hidden="true"></span><span data-bn="ISP ও কর্পোরেট প্রজেক্টের জন্য উন্মুক্ত — সারাদেশে রিমোট">Open to ISP &amp; corporate projects — remote nationwide</span></span>
         <p class="kicker">// NETWORK ENGINEER · BANGLADESH</p>
-        <h1>Md. Mahfuz<br>Hossen <span class="accent">Titas</span>
-          <span class="bn-name">মোঃ মাহফুজ হোসেন তিতাস</span>
-        </h1>
+        <h1>Md. Mahfuz<br>Hossen <span class="accent">Titas</span></h1>
         <p class="role" data-bn="ISP ও কর্পোরেট নেটওয়ার্কের সম্পূর্ণ ইঞ্জিনিয়ারিং সাপোর্ট" data-edit-id="heroTagline">Complete engineering support for ISP &amp; corporate networks</p>
         <p class="lede" data-bn="MikroTik PPPoE, ব্যান্ডউইথ ও VLAN থেকে মাল্টি-ভেন্ডর OLT কনফিগারেশন, ফাইবার স্প্লিটার প্ল্যানিং, কর্পোরেট CCTV এবং গ্রুপ অব ইন্ডাস্ট্রিজের ইনফ্রাস্ট্রাকচার — ডিজাইন, কনফিগারেশন, মনিটরিং ও ট্রাবলশুটিং, সব এক জায়গায়।" data-edit-id="heroIntro">From MikroTik PPPoE, bandwidth and VLAN to multi-vendor OLT configuration, fiber splitter planning, corporate CCTV and Group of Industries infrastructure — design, configuration, monitoring and troubleshooting, all in one place.</p>
         <ul class="certs" aria-label="Certifications and platforms">
@@ -4982,6 +4978,14 @@
     }
     if(en != null && !en.trim()) en = null;
     if(bn != null && !bn.trim()) bn = null;
+    /* The hero/header name stays in English: a Bengali-script heroName
+       from admin content (মাহফুজ হোসেন তিতাস) is not applied, so the
+       built-in "Md. Mahfuz Hossen Titas" remains. Other Bengali text
+       elsewhere on the page is untouched. */
+    if(key === "heroName"){
+      if(en != null && /[\u0980-\u09FF]/.test(en)) en = null;
+      if(bn != null && /[\u0980-\u09FF]/.test(bn)) bn = null;
+    }
     if(en == null && bn == null) return;
     /* Prices / numbers also update the Bangla-digit version, so a price
        change shows correctly in both languages. */
