@@ -2848,7 +2848,7 @@
         </div>
 
         <form class="quote" id="quoteForm" autocomplete="off">
-          <p class="form-note" data-bn="(বাধ্যতামূলক) লেখা ঘরগুলো অবশ্যই পূরণ করতে হবে। (ঐচ্ছিক) লেখা ঘর খালি রাখলেও ফর্ম পাঠানো যাবে — খালি ঘরে মেসেজে &quot;Not provided by user&quot; লেখা থাকবে।">Fields marked (Required) must be filled in. Fields marked (Optional) can be left empty — the form will still be sent, and any empty field will say &quot;Not provided by user&quot; in the message.</p>
+          <p class="form-note" data-bn="(বাধ্যতামূলক) লেখা ঘরগুলো অবশ্যই পূরণ করতে হবে। (ঐচ্ছিক) লেখা ঘর খালি রাখলেও ফর্ম পাঠানো যাবে — খালি ঘরে মেসেজে &quot;N/A&quot; লেখা থাকবে।">Fields marked (Required) must be filled in. Fields marked (Optional) can be left empty — the form will still be sent, and any empty field will say &quot;N/A&quot; in the message.</p>
           <div class="row2">
             <div class="field">
               <label for="qName"><span data-bn="আপনার নাম">Your name</span><span class="field-tag req" data-bn="(বাধ্যতামূলক)">(Required)</span></label>
@@ -2934,7 +2934,7 @@
             <button class="btn blue" type="submit" id="quoteEmailBtn"><span data-bn="Gmail-এ ইমেইল পাঠান">Send via Gmail</span></button>
             <button class="btn whatsapp" type="button" id="quoteWhatsAppBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-bn="WhatsApp-এ পাঠান">Send on WhatsApp</span></button>
           </div>
-          <small data-bn="শুধু আপনার নাম, কোন সার্ভিস দরকার আর প্রয়োজন সম্পর্কে লেখা — এই তিনটি বাধ্যতামূলক। বাকি সব ঘর ঐচ্ছিক (থাকলে দিন) — না দিলেও মেসেজ যাবে, খালি ফিল্ডে &quot;Not provided by user&quot; লেখা থাকবে। নম্বর যেভাবে দেবেন, মেসেজে সেভাবেই যাবে। WhatsApp বাটনে ক্লিক করলে WhatsApp-এর পাশাপাশি Gmail-ও খুলবে, দুটোতেই আপনার সব তথ্য সাজানো থাকবে — দুই জায়গাতেই শুধু Send চাপুন, তাহলে তথ্য WhatsApp ও ইমেইল (mahfuztitas01@gmail.com) দুটোতেই পৌঁছাবে।">Only your name, which service you need, and your requirement are required. Every other field is optional (if available) — the message still goes through without them, and any field left empty will say &quot;Not provided by user&quot;. Whatever number you enter is sent exactly as you entered it. The WhatsApp button opens WhatsApp and Gmail together, both filled with all your details — just press Send in each, and your information reaches me on WhatsApp and by email (mahfuztitas01@gmail.com).</small>
+          <small data-bn="শুধু আপনার নাম, কোন সার্ভিস দরকার আর প্রয়োজন সম্পর্কে লেখা — এই তিনটি বাধ্যতামূলক। বাকি সব ঘর ঐচ্ছিক (থাকলে দিন) — না দিলেও মেসেজ যাবে, খালি ফিল্ডে &quot;N/A&quot; লেখা থাকবে। নম্বর যেভাবে দেবেন, মেসেজে সেভাবেই যাবে। WhatsApp বাটনে ক্লিক করলে WhatsApp-এর পাশাপাশি Gmail-ও খুলবে, দুটোতেই আপনার সব তথ্য সাজানো থাকবে — দুই জায়গাতেই শুধু Send চাপুন, তাহলে তথ্য WhatsApp ও ইমেইল (mahfuztitas01@gmail.com) দুটোতেই পৌঁছাবে।">Only your name, which service you need, and your requirement are required. Every other field is optional (if available) — the message still goes through without them, and any field left empty will say &quot;N/A&quot;. Whatever number you enter is sent exactly as you entered it. The WhatsApp button opens WhatsApp and Gmail together, both filled with all your details — just press Send in each, and your information reaches me on WhatsApp and by email (mahfuztitas01@gmail.com).</small>
           <button class="mail-fallback" type="button" id="quoteMailtoBtn"><span data-bn="Gmail না খুললে অন্য ইমেইল অ্যাপে পাঠান">Gmail didn't open? Use your email app instead</span></button>
           <p class="send-status" id="quoteSendStatus" role="status" aria-live="polite" hidden></p>
         </form>
@@ -3409,9 +3409,9 @@
     var msg   = document.getElementById("qMsg").value.trim();
     var subject = "Service enquiry: " + type;
     /* Every field is always listed in the message. A field the user
-       left empty says so explicitly — "Not provided by user" — never
+       left empty says so explicitly — "N/A" — never
        blank and never zero, so it is clear the data was not given. */
-    var NOT_PROVIDED = "Not provided by user";
+    var NOT_PROVIDED = "N/A";
     function qVal(v){ return v ? v : NOT_PROVIDED; }
     var lines = [
       "Name: " + qVal(name),
