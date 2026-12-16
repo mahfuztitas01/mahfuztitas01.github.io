@@ -2783,22 +2783,22 @@
           </div>
         </div>
 
-        <form class="quote" id="quoteForm">
+        <form class="quote" id="quoteForm" autocomplete="off">
           <div class="row2">
             <div class="field">
               <label for="qName" data-bn="আপনার নাম">Your name</label>
-              <input id="qName" name="name" type="text" required autocomplete="name"
-                     placeholder="e.g. Rahim Uddin" data-bn-ph="যেমন: রহিম উদ্দিন">
+              <input id="qName" name="quote_name" type="text" required autocomplete="off" autocorrect="off" data-lpignore="true" data-form-type="other"
+                     placeholder="Your name" data-bn-ph="আপনার নাম লিখুন">
             </div>
             <div class="field">
               <label for="qOrg" data-bn="প্রতিষ্ঠান / ISP-র নাম">Organization / ISP name</label>
-              <input id="qOrg" name="org" type="text" autocomplete="organization"
-                     placeholder="e.g. ABC Net, Narayanganj" data-bn-ph="যেমন: ABC Net, নারায়ণগঞ্জ">
+              <input id="qOrg" name="quote_org" type="text" autocomplete="off" autocorrect="off" data-lpignore="true" data-form-type="other"
+                     placeholder="Organization / ISP name" data-bn-ph="প্রতিষ্ঠান / ISP-র নাম লিখুন">
             </div>
           </div>
           <div class="field">
             <label for="qType" data-bn="কোন সার্ভিস দরকার?">Which service do you need?</label>
-            <select id="qType" name="type">
+            <select id="qType" name="quote_type" autocomplete="off">
               <option data-bn="ISP — MikroTik PPPoE / ব্যান্ডউইথ / VLAN সাপোর্ট">ISP — MikroTik PPPoE / Bandwidth / VLAN Support</option>
               <option data-bn="ISP — মাল্টি-ভেন্ডর OLT কনফিগারেশন">ISP — Multi-Vendor OLT Configuration</option>
               <option data-bn="ISP — ফাইবার ও স্প্লিটার পরামর্শ">ISP — Fiber &amp; Splitter Consultancy</option>
@@ -2813,15 +2813,15 @@
           </div>
           <div class="field">
             <label for="qBandwidth" data-bn="বর্তমান / প্রয়োজনীয় ব্যান্ডউইথ ও ক্লায়েন্ট সংখ্যা">Current / required bandwidth &amp; client count</label>
-            <input id="qBandwidth" name="bandwidth" type="text"
-                   placeholder="e.g. 500 Mbps upstream · 800 PPPoE clients"
-                   data-bn-ph="যেমন: ৫০০ Mbps আপস্ট্রিম · ৮০০ PPPoE ক্লায়েন্ট">
+            <input id="qBandwidth" name="quote_bandwidth" type="text" autocomplete="off" autocorrect="off" data-lpignore="true" data-form-type="other"
+                   placeholder="Bandwidth and client count"
+                   data-bn-ph="ব্যান্ডউইথ ও ক্লায়েন্ট সংখ্যা লিখুন">
           </div>
           <div class="field">
             <label for="qMsg" data-bn="আপনার প্রয়োজন সম্পর্কে লিখুন">Tell me about your requirement</label>
-            <textarea id="qMsg" name="message" required
-              placeholder="Client count, OLT/router model, area, current problem, timeline…"
-              data-bn-ph="ক্লায়েন্ট সংখ্যা, OLT/রাউটার মডেল, এলাকা, বর্তমান সমস্যা, সময়সীমা…"></textarea>
+            <textarea id="qMsg" name="quote_message" required autocomplete="off" data-lpignore="true" data-form-type="other"
+              placeholder="Write your requirement here"
+              data-bn-ph="আপনার প্রয়োজন এখানে লিখুন"></textarea>
           </div>
           <div class="send-actions">
             <button class="btn blue" type="submit" id="quoteEmailBtn"><span data-bn="Gmail-এ ইমেইল পাঠান">Send via Gmail</span></button>
