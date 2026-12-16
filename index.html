@@ -2812,10 +2812,45 @@
             </select>
           </div>
           <div class="field">
-            <label for="qBandwidth" data-bn="বর্তমান / প্রয়োজনীয় ব্যান্ডউইথ ও ক্লায়েন্ট সংখ্যা">Current / required bandwidth &amp; client count</label>
-            <input id="qBandwidth" name="quote_bandwidth" type="text" autocomplete="off" autocorrect="off" data-lpignore="true" data-form-type="other"
-                   placeholder="Bandwidth and client count"
-                   data-bn-ph="ব্যান্ডউইথ ও ক্লায়েন্ট সংখ্যা লিখুন">
+            <label for="qOrgType" data-bn="প্রতিষ্ঠানের ধরন">Organization type</label>
+            <select id="qOrgType" name="quote_org_type" autocomplete="off">
+              <option value="" data-bn="নির্বাচন করুন (ঐচ্ছিক)">Select (optional)</option>
+              <option value="ISP" data-bn="ISP">ISP</option>
+              <option value="Corporate / Office" data-bn="কর্পোরেট / অফিস">Corporate / Office</option>
+              <option value="Hospital / Clinic" data-bn="হাসপাতাল / ক্লিনিক">Hospital / Clinic</option>
+              <option value="Educational institution" data-bn="শিক্ষাপ্রতিষ্ঠান">Educational institution</option>
+              <option value="Factory / Industry" data-bn="ফ্যাক্টরি / শিল্পপ্রতিষ্ঠান">Factory / Industry</option>
+              <option value="Housing / Real estate" data-bn="হাউজিং / রিয়েল এস্টেট">Housing / Real estate</option>
+              <option value="Other" data-bn="অন্যান্য">Other</option>
+            </select>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="qBandwidth" data-bn="মোট ব্যান্ডউইথ কত?">Total bandwidth</label>
+              <input id="qBandwidth" name="quote_bandwidth" type="text" autocomplete="off" autocorrect="off" data-lpignore="true" data-form-type="other"
+                     placeholder="e.g. 500 Mbps"
+                     data-bn-ph="যেমন: 500 Mbps">
+            </div>
+            <div class="field">
+              <label for="qUsers" data-bn="মোট ইউজার কতজন?">Total users / clients</label>
+              <input id="qUsers" name="quote_users" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" data-lpignore="true" data-form-type="other"
+                     placeholder="e.g. 300 users"
+                     data-bn-ph="যেমন: 300 জন">
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="qCctv" data-bn="CCTV ক্যামেরা কয়টা? (থাকলে)">CCTV cameras (if any)</label>
+              <input id="qCctv" name="quote_cctv" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" data-lpignore="true" data-form-type="other"
+                     placeholder="e.g. 32 cameras"
+                     data-bn-ph="যেমন: 32টি">
+            </div>
+            <div class="field">
+              <label for="qSites" data-bn="সাইট / ব্রাঞ্চ কয়টা? (থাকলে)">Sites / branches (if any)</label>
+              <input id="qSites" name="quote_sites" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" data-lpignore="true" data-form-type="other"
+                     placeholder="e.g. 3 sites"
+                     data-bn-ph="যেমন: 3টি">
+            </div>
           </div>
           <div class="field">
             <label for="qMsg" data-bn="আপনার প্রয়োজন সম্পর্কে লিখুন">Tell me about your requirement</label>
@@ -3282,13 +3317,21 @@
     var name = document.getElementById("qName").value.trim();
     var org  = document.getElementById("qOrg").value.trim();
     var type = document.getElementById("qType").value;
-    var bw   = document.getElementById("qBandwidth").value.trim();
-    var msg  = document.getElementById("qMsg").value.trim();
+    var orgType = document.getElementById("qOrgType").value;
+    var bw    = document.getElementById("qBandwidth").value.trim();
+    var users = document.getElementById("qUsers").value.trim();
+    var cctv  = document.getElementById("qCctv").value.trim();
+    var sites = document.getElementById("qSites").value.trim();
+    var msg   = document.getElementById("qMsg").value.trim();
     var subject = "Service enquiry: " + type;
     var lines = ["Name: " + name];
     if(org) lines.push("Organization: " + org);
+    if(orgType) lines.push("Organization type: " + orgType);
     lines.push("Service type: " + type);
-    if(bw) lines.push("Bandwidth / clients: " + bw);
+    if(bw) lines.push("Total bandwidth: " + bw);
+    if(users) lines.push("Total users / clients: " + users);
+    if(cctv) lines.push("CCTV cameras: " + cctv);
+    if(sites) lines.push("Sites / branches: " + sites);
     var body = lines.join("\n") + "\n\n" + msg + "\n\n— Sent from Mahfuz Titas website";
     return {
       subject: subject,
@@ -3512,7 +3555,13 @@
   if(plCta) plCta.addEventListener("click", function(){
     var msgEl = document.getElementById("qMsg");
     var bwEl = document.getElementById("qBandwidth");
-    if(bwEl && !bwEl.value.trim()) bwEl.value = document.getElementById("plBw").textContent + " Mbps / " + plUsers.value + " PPPoE users";
+    var usersEl = document.getElementById("qUsers");
+    if(bwEl && !bwEl.value.trim()) bwEl.value = document.getElementById("plBw").textContent + " Mbps";
+    if(usersEl && !usersEl.value.trim()) usersEl.value = plUsers.value + " PPPoE users";
+    var cctvEl = document.getElementById("qCctv");
+    var sitesEl = document.getElementById("qSites");
+    if(cctvEl && !cctvEl.value.trim() && +plCams.value > 0) cctvEl.value = plCams.value + " cameras";
+    if(sitesEl && !sitesEl.value.trim() && +plSites.value > 0) sitesEl.value = plSites.value + " sites";
     if(msgEl && !msgEl.value.trim()){
       msgEl.value = (lang === "bn")
         ? "আমার নেটওয়ার্ক প্ল্যান: PPPoE ইউজার " + plUsers.value + ", অফিস কম্পিউটার " + plOffice.value +
