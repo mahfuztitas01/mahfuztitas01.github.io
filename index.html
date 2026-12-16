@@ -443,7 +443,16 @@
     background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px 14px;min-height:48px}
   form.quote textarea{min-height:118px;resize:vertical}
   form.quote input:focus,form.quote select:focus,form.quote textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
-  form.quote small{color:var(--muted);display:block;margin-top:12px;font-size:13px}
+  form.quote small{color:var(--muted);display:block;margin-top:12px;font-size:13px;line-height:1.55}
+  form.quote .send-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  @media (max-width:560px){form.quote .send-actions{grid-template-columns:1fr}}
+  form.quote .send-actions .btn{width:100%;min-height:52px;padding:13px 16px;text-align:center}
+  form.quote .mail-fallback{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:none;border:0;
+    color:var(--accent);padding:10px 2px 2px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+  form.quote .mail-fallback:hover{filter:brightness(1.15)}
+  form.quote .send-status{margin:10px 0 0;padding:11px 14px;border:1px solid var(--line);border-radius:11px;
+    background:var(--panel2);color:var(--ink);font-size:13.5px;line-height:1.55}
+  form.quote .send-status[hidden]{display:none}
 
   footer{background:var(--navy);color:var(--hero-muted);padding:27px 0 calc(27px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .foot-in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;font-size:13.5px}
@@ -2876,8 +2885,13 @@
               placeholder="Client count, OLT/router model, area, current problem, timeline…"
               data-bn-ph="ক্লায়েন্ট সংখ্যা, OLT/রাউটার মডেল, এলাকা, বর্তমান সমস্যা, সময়সীমা…"></textarea>
           </div>
-          <button class="btn blue" type="submit" style="width:100%" data-bn="ইমেইল পাঠান">Send via email</button>
-          <small data-bn="Send-এ ক্লিক করলে আপনার ইমেইল অ্যাপ খুলবে এবং মেসেজটি সরাসরি mahfuztitas01@gmail.com-এ পাঠানোর জন্য তৈরি থাকবে।">Clicking Send opens your email app with the message ready to send directly to mahfuztitas01@gmail.com.</small>
+          <div class="send-actions">
+            <button class="btn blue" type="submit" id="quoteEmailBtn"><span data-bn="Gmail-এ ইমেইল পাঠান">Send via Gmail</span></button>
+            <button class="btn whatsapp" type="button" id="quoteWhatsAppBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-bn="WhatsApp-এ পাঠান">Send on WhatsApp</span></button>
+          </div>
+          <small data-bn="যেকোনো বাটনে ক্লিক করলেই Gmail অথবা WhatsApp খুলবে, আপনার দেওয়া তথ্য সাজানো থাকবে — শুধু ওখানে Send চাপুন। ইমেইল যাবে mahfuztitas01@gmail.com-এ।">Either button opens Gmail or WhatsApp with your details already filled in — just press Send there. The email goes to mahfuztitas01@gmail.com.</small>
+          <button class="mail-fallback" type="button" id="quoteMailtoBtn"><span data-bn="Gmail না খুললে অন্য ইমেইল অ্যাপে পাঠান">Gmail didn't open? Use your email app instead</span></button>
+          <p class="send-status" id="quoteSendStatus" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </div>
@@ -3308,23 +3322,98 @@
     });
   });
 
-  /* ---------- Quote form -> mailto ---------- */
-  document.getElementById("quoteForm").addEventListener("submit", function(e){
-    e.preventDefault();
+  /* ---------- Quote form -> Gmail compose / WhatsApp (mailto fallback) ----------
+     A bare mailto: opens a blank browser tab on devices with no default
+     mail app set, so the email button opens Gmail's compose screen with
+     the recipient, subject and body already filled in. mailto: stays as
+     the fallback link below the form, and for blocked popups. WhatsApp
+     carries exactly the same details. */
+  var quoteForm = document.getElementById("quoteForm");
+  var quoteStatus = document.getElementById("quoteSendStatus");
+  function quoteEmail(){
+    var el = document.querySelector('[data-edit-id="email"]');
+    var addr = el ? el.textContent.trim() : "";
+    return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr) ? addr : "mahfuztitas01@gmail.com";
+  }
+  function quoteWhatsAppNumber(){
+    var a = document.querySelector('a[href*="wa.me/"]');
+    var m = a ? a.href.match(/wa\.me\/(\d+)/) : null;
+    return (m && m[1].length >= 7) ? m[1] : "8801738607973";
+  }
+  function quoteDetails(){
     var name = document.getElementById("qName").value.trim();
     var org  = document.getElementById("qOrg").value.trim();
     var type = document.getElementById("qType").value;
     var bw   = document.getElementById("qBandwidth").value.trim();
     var msg  = document.getElementById("qMsg").value.trim();
     var subject = "Service enquiry: " + type + " — " + name;
-    var body = "Name: " + name + "\nOrganization: " + org + "\nService type: " + type + "\nBandwidth / clients: " + bw +
-               "\n\n" + msg + "\n\n— Sent from Mahfuz Titas website";
-    var link = document.createElement("a");
-    link.href = "mailto:mahfuztitas01@gmail.com?subject=" +
-      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    var lines = ["Name: " + name];
+    if(org) lines.push("Organization: " + org);
+    lines.push("Service type: " + type);
+    if(bw) lines.push("Bandwidth / clients: " + bw);
+    var body = lines.join("\n") + "\n\n" + msg + "\n\n— Sent from Mahfuz Titas website";
+    return {
+      subject: subject,
+      body: body,
+      gmailUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+        encodeURIComponent(quoteEmail()) + "&su=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body),
+      mailtoUrl: "mailto:" + quoteEmail() + "?subject=" +
+        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body),
+      whatsappUrl: "https://wa.me/" + quoteWhatsAppNumber() + "?text=" +
+        encodeURIComponent("Assalamu alaikum, I need network support.\n\n" + body)
+    };
+  }
+  function quoteValid(){
+    if(quoteForm.checkValidity()) return true;
+    quoteForm.reportValidity();
+    return false;
+  }
+  function setQuoteStatus(bn, en){
+    if(!quoteStatus) return;
+    quoteStatus.textContent = (lang === "bn") ? bn : en;
+    quoteStatus.hidden = false;
+  }
+  function openQuoteUrl(url){
+    var opened = window.open(url, "_blank");
+    if(opened){
+      try{ opened.opener = null; }catch(err){}
+      return true;
+    }
+    return false;
+  }
+  quoteForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var d = quoteDetails();
+    if(openQuoteUrl(d.gmailUrl)){
+      setQuoteStatus(
+        "Gmail খোলা হয়েছে — আপনার তথ্য সাজানো আছে। ওখানে Send চাপলেই ইমেইলটি " + quoteEmail() + "-এ পৌঁছে যাবে।",
+        "Gmail is open with your details filled in — press Send there and the email will reach " + quoteEmail() + ".");
+    } else {
+      /* Popup blocked: fall back to the device's own email app. */
+      setQuoteStatus(
+        "Gmail খোলা যায়নি, তাই আপনার ইমেইল অ্যাপ খোলার চেষ্টা করা হচ্ছে। তাও না হলে WhatsApp বাটনে পাঠান।",
+        "Gmail could not be opened, so your email app is being tried instead. If that fails too, send it on WhatsApp.");
+      window.location.assign(d.mailtoUrl);
+    }
+  });
+  document.getElementById("quoteWhatsAppBtn").addEventListener("click", function(){
+    if(!quoteValid()) return;
+    var d = quoteDetails();
+    if(openQuoteUrl(d.whatsappUrl)){
+      setQuoteStatus(
+        "WhatsApp খোলা হয়েছে — আপনার তথ্য সাজানো আছে। ওখানে Send চাপলেই মেসেজটি পৌঁছে যাবে।",
+        "WhatsApp is open with your details filled in — press Send there and the message will reach me.");
+    } else {
+      window.location.assign(d.whatsappUrl);
+    }
+  });
+  document.getElementById("quoteMailtoBtn").addEventListener("click", function(){
+    if(!quoteValid()) return;
+    setQuoteStatus(
+      "আপনার ইমেইল অ্যাপ খোলা হচ্ছে — তথ্য সাজানো থাকবে, শুধু Send চাপুন। অ্যাপ না খুললে WhatsApp বাটনে পাঠান।",
+      "Opening your email app with the details filled in — just press Send. If no app opens, send it on WhatsApp instead.");
+    window.location.assign(quoteDetails().mailtoUrl);
   });
 
 
