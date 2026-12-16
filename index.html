@@ -102,6 +102,8 @@
     background:rgba(255,255,255,.06);color:#fff;font:inherit;
     font-size:14px;font-weight:700;border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer;flex:none}
   .menu-btn:hover{border-color:var(--cyan)}
+  /* No double-tap-zoom delay on the menu button or its links */
+  .menu-btn,nav.links a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   section[id],#audPanel,.help-detail,.faq details,.screen-panel{scroll-margin-top:118px}
   .menu-btn .chev{display:inline-block;font-size:13px;line-height:1;transition:transform .18s}
   .menu-btn[aria-expanded="true"]{border-color:var(--green);background:rgba(61,220,151,.16);color:#d6ffe9}
@@ -841,9 +843,12 @@
   }
   @media (max-width:640px){
     .brand span span{display:none}
-    .brand b{font-size:13px;white-space:normal;line-height:1.25}
-    .menu-btn span[data-bn],.menu-btn .chev{display:none}
-    .lang-btn span{padding:4px 8px}
+    .brand b{font-size:12.5px;white-space:normal;line-height:1.25}
+    /* Keep the word "Menu / মেনু" on the button — an icon-only button
+       is easy to miss or mistake for decoration on a phone. */
+    .menu-btn .chev{display:none}
+    .menu-btn{padding:8px 12px;min-height:42px}
+    .lang-btn span{padding:4px 7px}
     section[id],#audPanel,.help-detail,.faq details{scroll-margin-top:64px}
   }
   /* Home fits one screen: tighter hero, quick help is its own section below */
@@ -1365,6 +1370,56 @@
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰ <span data-bn="মেনু">Menu</span> <span class="chev" aria-hidden="true">▾</span></button>
   </div>
 </header>
+<noscript><style>
+  /* No JavaScript: show the menu links outright instead of a dead button */
+  .menu-btn{display:none!important}
+  nav.links{display:flex!important;position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:70;
+    flex-direction:column;align-items:stretch;background:var(--navy2);
+    border:1.5px solid #2b4d75;border-radius:16px;padding:10px}
+  @media (min-width:1281px){nav.links{position:static;flex-direction:row;border:0;padding:0;background:transparent}}
+</style></noscript>
+<script>
+/* Menu wiring lives right after the header so the button works the
+   moment it is on screen. It must not wait for the full page script at
+   the bottom of this long page: a tap before that script runs — or any
+   error in it — would leave the menu button dead ("clicking the menu
+   brings up nothing"). The main script checks data-wired and does not
+   attach a second toggle, which would open and close in one tap. */
+(function(){
+  var btn = document.getElementById("menuBtn");
+  var nav = document.getElementById("navLinks");
+  if(!btn || !nav) return;
+  btn.dataset.wired = "1";
+  function setLabel(open){
+    var bn = document.body.classList.contains("bn");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open
+      ? (bn ? "মেনু বন্ধ করুন" : "Close menu")
+      : (bn ? "মেনু খুলুন" : "Open menu"));
+  }
+  function closeMenu(){
+    if(nav.classList.contains("open")){
+      nav.classList.remove("open");
+      setLabel(false);
+    }
+  }
+  btn.addEventListener("click", function(){
+    setLabel(nav.classList.toggle("open"));
+  });
+  /* Choosing a section closes the dropdown; the link itself still jumps
+     (natively, and via the main script's smooth-scroll handler). */
+  nav.addEventListener("click", function(e){
+    if(e.target && e.target.closest && e.target.closest("a")) closeMenu();
+  });
+  document.addEventListener("click", function(e){
+    var header = document.querySelector("header.nav");
+    if(header && !header.contains(e.target)) closeMenu();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") closeMenu();
+  });
+})();
+</script>
 
 <main id="top">
   <!-- ================= HERO ================= -->
@@ -3111,13 +3166,19 @@
     menuBtn.setAttribute("aria-expanded", "false");
     menuBtn.setAttribute("aria-label", (lang === "bn") ? "মেনু খুলুন" : "Open menu");
   }
-  menuBtn.addEventListener("click", function(){
-    var open = navLinks.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    menuBtn.setAttribute("aria-label", open
-      ? ((lang === "bn") ? "মেনু বন্ধ করুন" : "Close menu")
-      : ((lang === "bn") ? "মেনু খুলুন" : "Open menu"));
-  });
+  /* The toggle itself is wired by the small script right after the
+     header (see data-wired there) so the menu responds immediately;
+     only attach here if that script somehow did not run. Attaching
+     twice would toggle open+closed in a single tap. */
+  if(!menuBtn.dataset.wired){
+    menuBtn.addEventListener("click", function(){
+      var open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open
+        ? ((lang === "bn") ? "মেনু বন্ধ করুন" : "Close menu")
+        : ((lang === "bn") ? "মেনু খুলুন" : "Open menu"));
+    });
+  }
   /* Tapping anywhere outside the header closes the dropdown */
   document.addEventListener("click", function(e){
     if(navLinks.classList.contains("open") && headerEl && !headerEl.contains(e.target)){
