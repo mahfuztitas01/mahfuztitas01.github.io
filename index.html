@@ -1025,6 +1025,9 @@
   .tl .tl-projects li::before{content:"▸";position:absolute;left:2px;top:auto;width:auto;height:auto;
     border:0;border-radius:0;background:none;color:var(--signal);font-weight:800}
   .tl-projects li b{color:var(--ink)}
+  /* Numbered duty list: the 1–5 in the text is the marker, one point per line */
+  .tl .tl-projects.numbered li{padding-left:0}
+  .tl .tl-projects.numbered li::before{content:none}
 
   header.nav .wrap{max-width:1460px}
   .brand{min-width:0}
@@ -2297,9 +2300,9 @@
   <section id="experience" class="alt">
     <div class="wrap">
       <div class="sec-head">
-        <span class="tag">// CAREER &amp; EDUCATION — CV</span>
+        <span class="tag">// CAREER &amp; EDUCATION</span>
         <h2 data-bn="কর্মজীবন ও শিক্ষা" data-edit-id="careerHeading">Career &amp; education</h2>
-        <p data-bn="আমার CV অনুযায়ী কর্মজীবন, শিক্ষাগত যোগ্যতা ও পেশাগত ট্রেনিং — সঠিক তারিখ, প্রতিষ্ঠান ও ফলাফলসহ।">My career, academic qualifications and professional training as per my CV — with exact dates, institutions and results.</p>
+        <p data-bn="আমার পেশাগত যাত্রা, শিক্ষাগত যোগ্যতা ও পেশাগত ট্রেনিং — সঠিক তারিখ, প্রতিষ্ঠান ও ফলাফলসহ।">My professional journey, academic qualifications and professional training — with exact dates, institutions and results.</p>
       </div>
       <div class="career-grid">
         <div class="career-col">
@@ -2327,7 +2330,14 @@
               <h4 data-bn="ডেপুটি অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার (NOC)" data-edit-id="careerLines.1">Deputy Assistant Engineer (NOC)</h4>
               <span class="org">Triangle Services Limited</span>
               <span class="org" style="color:var(--muted);font-weight:600" data-bn="নেটওয়ার্ক অপারেশনস সেন্টার · ওয়াকিল টাওয়ার, বাড্ডা লিংক রোড, গুলশান-১, ঢাকা-১২১২">Network Operations Center · Wakil Tower, Badda Link Road, Gulshan-1, Dhaka-1212</span>
-              <p data-bn="CV অনুযায়ী দায়িত্ব ছিল — ১. Monitoring: নেটওয়ার্ক ট্রাফিক, পারফরম্যান্স ও সব নেটওয়ার্ক কম্পোনেন্টের অবস্থা নজরদারি; ২. Incident Response: যেকোনো সমস্যা বা আউটেজে দ্রুত ব্যবস্থা; ৩. Maintenance: নিয়মিত আপডেট, প্যাচ ও প্রতিরোধমূলক ব্যবস্থা; ৪. Troubleshooting: টেকনিক্যাল সমস্যা খুঁজে সমাধান; ৫. Reporting: ইনসিডেন্ট ও পারফরম্যান্সের রেকর্ড ও রিপোর্ট তৈরি।" data-edit-id="careerLines.2">Duties as per my CV — 1. Monitoring: network traffic, performance metrics and the status of all network components; 2. Incident Response: quickly addressing issues and outages; 3. Maintenance: regular updates, patches and preventive measures; 4. Troubleshooting: identifying and resolving technical problems; 5. Reporting: documenting incidents and performance metrics for analysis.</p>
+              <p data-bn="একটি ISP-এর Network Operations Center (NOC)-এ কাজ করেছি — লাইভ নেটওয়ার্ককে স্থিতিশীল, সুরক্ষিত ও গ্রাহকদের জন্য সবসময় চালু রাখার দায়িত্বে।">Worked in the Network Operations Center (NOC) of an ISP, responsible for keeping the live network stable, secure and available for customers at all times.</p>
+              <ol class="tl-projects numbered">
+                <li><b data-bn="১. নেটওয়ার্ক মনিটরিং">1. Network Monitoring</b> <span data-bn="— নেটওয়ার্ক ট্রাফিক, লিংক স্ট্যাটাস, ডিভাইসের অবস্থা ও পারফরম্যান্স অ্যালার্টের লাইভ নজরদারি">— live monitoring of network traffic, link status, device health and performance alerts</span></li>
+                <li><b data-bn="২. ইনসিডেন্ট রেসপন্স">2. Incident Response</b> <span data-bn="— আউটেজ ও সার্ভিস বিঘ্নে দ্রুত ব্যবস্থা, এসকেলেশন এবং সার্ভিস ফিরে না আসা পর্যন্ত ফলো-আপ">— rapid response to outages and service degradation, with escalation and follow-up until service is restored</span></li>
+                <li><b data-bn="৩. ট্রাবলশুটিং ও সাপোর্ট">3. Troubleshooting &amp; Support</b> <span data-bn="— কানেক্টিভিটি ও ব্যান্ডউইথ সমস্যার কারণ খুঁজে সমাধান এবং গ্রাহক অভিযোগ নিষ্পত্তি">— diagnosing and resolving connectivity and bandwidth issues, and handling customer complaints</span></li>
+                <li><b data-bn="৪. মেইনটেন্যান্স ও কনফিগারেশন">4. Maintenance &amp; Configuration</b> <span data-bn="— নিয়মিত ডিভাইস কনফিগারেশন, ফার্মওয়্যার আপডেট, প্যাচ ও প্রতিরোধমূলক রক্ষণাবেক্ষণ">— routine device configuration, firmware updates, patches and preventive maintenance</span></li>
+                <li><b data-bn="৫. ডকুমেন্টেশন ও রিপোর্টিং">5. Documentation &amp; Reporting</b> <span data-bn="— ইনসিডেন্ট লগ, পারফরম্যান্স রিপোর্ট ও নেটওয়ার্ক ডকুমেন্টেশন সংরক্ষণ">— incident logs, performance reports and network documentation for analysis and planning</span></li>
+              </ol>
             </li>
           </ol>
         </div>
