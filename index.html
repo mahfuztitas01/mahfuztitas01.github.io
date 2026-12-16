@@ -146,11 +146,30 @@
   .role{font-size:clamp(19px,2.7vw,25px);font-weight:700;color:var(--gold);margin:16px 0 0;line-height:1.35}
   .lede{color:var(--hero-muted);font-size:17px;max-width:36em;margin:14px 0 0}
   .lede b{color:#eaf4ff}
-  .certs{display:flex;flex-wrap:wrap;gap:7px;margin:19px 0 0;padding:0;list-style:none}
-  .certs li{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;border:1px solid var(--navy-line);
-    background:rgba(255,255,255,.05);color:#d7e9fb;border-radius:7px;padding:5px 10px}
-  .certs li.hot{border-color:rgba(61,220,151,.55);color:var(--green)}
+  /* Certifications are plain information text, NOT buttons: no box,
+     border, background or padding — just one readable text line. */
+  /* Flex-wrap (not nowrap/clip) so every credential stays fully visible
+     on narrow phones, wrapping onto the next line as plain text. */
+  .certs{display:flex;flex-wrap:wrap;row-gap:2px;max-width:100%;
+    margin:19px 0 0;padding:0;list-style:none;line-height:1.75;cursor:default}
+  .certs li{flex:0 1 auto;min-width:0;overflow-wrap:break-word;
+    font-family:"JetBrains Mono",monospace;font-size:13.5px;
+    font-weight:600;letter-spacing:.02em;color:var(--hero-muted)}
+  .certs li:not(:last-child)::after{content:"·";margin:0 9px;color:#5f7f9f;font-weight:400}
+  .certs li.hot{color:#8fe8c0}
+  /* Action buttons sit clearly apart from that text line: filled or
+     strongly outlined, raised, and obviously pressable. */
   .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
+  .cta-row .btn{border-width:1.5px;border-radius:10px;min-height:48px;padding:12px 19px;
+    box-shadow:0 7px 18px rgba(0,0,0,.32);
+    transition:transform .12s,filter .12s,border-color .12s,background .12s}
+  .cta-row .btn:hover{transform:translateY(-1px)}
+  .cta-row .btn:active{transform:translateY(1px);box-shadow:0 3px 10px rgba(0,0,0,.3)}
+  .cta-row .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .cta-row .btn.primary{border-color:var(--green)}
+  .cta-row .btn.whatsapp{border-color:#25d366}
+  .cta-row .btn.ghost{background:#0d2c52;color:#fff;border-color:#4a86bd}
+  .cta-row .btn.ghost:hover{background:#123a6b;border-color:var(--cyan)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;
     text-decoration:none;cursor:pointer;border-radius:9px;padding:11px 20px;min-height:45px;border:1px solid transparent}
   .btn.primary{background:var(--green);color:#03240f}
@@ -860,7 +879,9 @@
     h1{font-size:37px}
     .role{font-size:19px}
     .lede{font-size:15px;line-height:1.55}
-    .certs li:nth-child(n+4){display:none}
+    /* All credentials visible on mobile: wrap, never hide or clip */
+    .certs{flex-wrap:wrap;overflow:visible;line-height:1.65}
+    .certs li{display:block;font-size:13px;white-space:normal}
     .cta-row{gap:8px}
     .cta-row .btn{flex:1 1 40%;padding:10px 12px;min-height:44px;font-size:14px}
     .cta-row .btn.ghost:last-child{display:none}
@@ -1469,7 +1490,7 @@
         <p class="lede" data-bn="MikroTik PPPoE, ব্যান্ডউইথ ও VLAN থেকে মাল্টি-ভেন্ডর OLT কনফিগারেশন, ফাইবার স্প্লিটার প্ল্যানিং, কর্পোরেট CCTV এবং গ্রুপ অব ইন্ডাস্ট্রিজের ইনফ্রাস্ট্রাকচার — ডিজাইন, কনফিগারেশন, মনিটরিং ও ট্রাবলশুটিং, সব এক জায়গায়।" data-edit-id="heroIntro">From MikroTik PPPoE, bandwidth and VLAN to multi-vendor OLT configuration, fiber splitter planning, corporate CCTV and Group of Industries infrastructure — design, configuration, monitoring and troubleshooting, all in one place.</p>
         <ul class="certs" aria-label="Certifications and platforms">
           <li class="hot">CCNA</li><li class="hot">MTCNA</li><li class="hot">MTCRE</li>
-          <li data-bn="মাল্টি-কোর CCR">Multi-Core CCR</li><li>FTTx / OLT</li><li data-bn="CCTV সার্ভেইল্যান্স">CCTV Surveillance</li>
+          <li data-bn="মাল্টি-কোর CCR">Multi-Core CCR</li><li>PPPoE</li><li>FTTx / OLT</li><li data-bn="CCTV সার্ভেইল্যান্স">CCTV Surveillance</li>
         </ul>
         <div class="cta-row">
           <a class="btn primary" href="#contact" data-bn="সাপোর্টের জন্য যোগাযোগ করুন">Get support</a>
