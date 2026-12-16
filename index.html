@@ -2801,9 +2801,9 @@
           </div>
           <div class="row2">
             <div class="field">
-              <label for="qContact" data-bn="যোগাযোগের নম্বর (থাকলে)">Contact number (if available)</label>
+              <label for="qContact" data-bn="যোগাযোগের নম্বর (ঐচ্ছিক)">Contact number (optional)</label>
               <input id="qContact" name="quote_contact" type="tel" inputmode="tel" autocomplete="tel" autocorrect="off" data-lpignore="true" data-form-type="other"
-                     placeholder="e.g. 01XXXXXXXXX (optional)" data-bn-ph="যেমন: 01XXXXXXXXX (ঐচ্ছিক)">
+                     placeholder="e.g. 017XXXXXXXX (optional)" data-bn-ph="যেমন: 017XXXXXXXX (ঐচ্ছিক)">
             </div>
             <div class="field">
               <label for="qOrgType" data-bn="প্রতিষ্ঠানের ধরন (থাকলে)">Organization type (if available)</label>
@@ -2815,7 +2815,7 @@
                 <option value="Educational institution" data-bn="শিক্ষাপ্রতিষ্ঠান">Educational institution</option>
                 <option value="Factory / Industry" data-bn="ফ্যাক্টরি / শিল্পপ্রতিষ্ঠান">Factory / Industry</option>
                 <option value="Housing / Real estate" data-bn="হাউজিং / রিয়েল এস্টেট">Housing / Real estate</option>
-                <option value="Other" data-bn="অন্যান্য">Other</option>
+                <option value="Others" data-bn="অন্যান্য">Others</option>
               </select>
             </div>
           </div>
@@ -2831,7 +2831,7 @@
               <option data-bn="গ্রুপ অব ইন্ডাস্ট্রিজ — ইনফ্রাস্ট্রাকচার ও মাল্টি-সাইট নেটওয়ার্ক">Group of Industries — Infrastructure &amp; Multi-Site Network</option>
               <option data-bn="প্রতিষ্ঠান ও হসপিটালিটি — ক্যাম্পাস নেটওয়ার্ক, Wi-Fi ও CCTV">Institution &amp; Hospitality — Campus Network, Wi-Fi &amp; CCTV</option>
               <option data-bn="হাউজিং ও রিয়েল এস্টেট — বিল্ডিং নেটওয়ার্ক ও CCTV">Housing &amp; Real Estate — Building Network &amp; CCTV</option>
-              <option data-bn="অন্যান্য">Other</option>
+              <option value="Others" data-bn="অন্যান্য (নিচে বিস্তারিত লিখুন)">Others (please write in the details below)</option>
             </select>
           </div>
           <div class="row2">
@@ -2872,7 +2872,7 @@
             <button class="btn blue" type="submit" id="quoteEmailBtn"><span data-bn="Gmail-এ ইমেইল পাঠান">Send via Gmail</span></button>
             <button class="btn whatsapp" type="button" id="quoteWhatsAppBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-bn="WhatsApp-এ পাঠান">Send on WhatsApp</span></button>
           </div>
-          <small data-bn="প্রতিষ্ঠানের নাম আর যোগাযোগের নম্বর ঐচ্ছিক (থাকলে দিন) — না দিলেও মেসেজ যাবে। WhatsApp বাটনে ক্লিক করলে WhatsApp-এর পাশাপাশি Gmail-ও খুলবে, দুটোতেই আপনার সব তথ্য সাজানো থাকবে — দুই জায়গাতেই শুধু Send চাপুন, তাহলে তথ্য WhatsApp ও ইমেইল (mahfuztitas01@gmail.com) দুটোতেই পৌঁছাবে।">Organization name and contact number are optional (if available) — the message still goes through without them. The WhatsApp button opens WhatsApp and Gmail together, both filled with all your details — just press Send in each, and your information reaches me on WhatsApp and by email (mahfuztitas01@gmail.com).</small>
+          <small data-bn="প্রতিষ্ঠানের নাম আর যোগাযোগের নম্বর ঐচ্ছিক (থাকলে দিন) — না দিলেও মেসেজ যাবে, খালি ফিল্ডে &quot;Not provided by user&quot; লেখা থাকবে। নম্বর যেভাবে দেবেন, মেসেজে সেভাবেই যাবে। WhatsApp বাটনে ক্লিক করলে WhatsApp-এর পাশাপাশি Gmail-ও খুলবে, দুটোতেই আপনার সব তথ্য সাজানো থাকবে — দুই জায়গাতেই শুধু Send চাপুন, তাহলে তথ্য WhatsApp ও ইমেইল (mahfuztitas01@gmail.com) দুটোতেই পৌঁছাবে।">Organization name and contact number are optional (if available) — the message still goes through without them, and any field left empty will say &quot;Not provided by user&quot;. Whatever number you enter is sent exactly as you entered it. The WhatsApp button opens WhatsApp and Gmail together, both filled with all your details — just press Send in each, and your information reaches me on WhatsApp and by email (mahfuztitas01@gmail.com).</small>
           <button class="mail-fallback" type="button" id="quoteMailtoBtn"><span data-bn="Gmail না খুললে অন্য ইমেইল অ্যাপে পাঠান">Gmail didn't open? Use your email app instead</span></button>
           <p class="send-status" id="quoteSendStatus" role="status" aria-live="polite" hidden></p>
         </form>
@@ -3313,7 +3313,9 @@
      carries exactly the same details, and its button also opens the
      Gmail compose so the same information arrives by email too.
      Organization and contact number are optional (if available):
-     blank fields are simply left out, never block sending. */
+     blank fields never block sending, and the contact number is
+     never checked or blocked either — whatever number the user
+     enters is sent exactly as entered. */
   var quoteForm = document.getElementById("quoteForm");
   var quoteStatus = document.getElementById("quoteSendStatus");
   function quoteEmail(){
@@ -3338,16 +3340,24 @@
     var sites = document.getElementById("qSites").value.trim();
     var msg   = document.getElementById("qMsg").value.trim();
     var subject = "Service enquiry: " + type;
-    var lines = ["Name: " + name];
-    if(org) lines.push("Organization: " + org);
-    if(contact) lines.push("Contact number: " + contact);
-    if(orgType) lines.push("Organization type: " + orgType);
-    lines.push("Service type: " + type);
-    if(bw) lines.push("Total bandwidth: " + bw);
-    if(users) lines.push("Total users / clients: " + users);
-    if(cctv) lines.push("CCTV cameras: " + cctv);
-    if(sites) lines.push("Sites / branches: " + sites);
-    var body = lines.join("\n") + "\n\n" + msg + "\n\n— Sent from Mahfuz Titas website";
+    /* Every field is always listed in the message. A field the user
+       left empty says so explicitly — "Not provided by user" — never
+       blank and never zero, so it is clear the data was not given. */
+    var NOT_PROVIDED = "Not provided by user";
+    function qVal(v){ return v ? v : NOT_PROVIDED; }
+    var lines = [
+      "Name: " + qVal(name),
+      "Organization: " + qVal(org),
+      "Contact number: " + qVal(contact),
+      "Organization type: " + qVal(orgType),
+      "Service type: " + qVal(type),
+      "Total bandwidth: " + qVal(bw),
+      "Total users / clients: " + qVal(users),
+      "CCTV cameras: " + qVal(cctv),
+      "Sites / branches: " + qVal(sites)
+    ];
+    var body = lines.join("\n") + "\n\nRequirement: " + qVal(msg) +
+      "\n\n— Sent from Mahfuz Titas website";
     return {
       subject: subject,
       body: body,
